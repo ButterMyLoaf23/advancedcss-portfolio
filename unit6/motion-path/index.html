@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="motion path demo.">
+    <title>Motion Path</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="motion-path.css">
+    <script src="motion-path.js" defer></script>
+</head>
+<body class="motion-path-page">
+    <header class="motion-header">
+        <div class="motion-shell">
+            <a href="../index.html">Unit 6</a>
+            <p>Motion path demo</p>
+        </div>
+    </header>
+    <main class="motion-shell">
+        <section class="motion-intro">
+            <p class="small-label">Unit 6 practice</p>
+            <h1>Following a path with CSS</h1>
+            <p>This triangle follows the same curve that is visible in the SVG below it. Change the rotation setting to see how <code>offset-rotate</code> changes the movement.</p>
+        </section>
+        <section class="motion-demo" aria-labelledby="demo-title">
+            <div class="demo-heading">
+                <p class="small-label">Try the controls</p>
+                <h2 id="demo-title">Offset path in action</h2>
+            </div>
+            <div class="motion-controls">
+                <label for="rotate-control">Offset rotate</label>
+                <select id="rotate-control">
+                    <option value="auto">auto</option>
+                    <option value="0deg">0deg</option>
+                </select>
+                <label class="comparison-toggle" for="straight-control">
+                    <input id="straight-control" type="checkbox">
+                    Show straight-line comparison
+                </label>
+            </div>
+            <div class="motion-stage" id="motion-stage">
+                <svg class="path-guide" viewBox="0 0 600 280" role="img" aria-labelledby="path-title path-description">
+                    <title id="path-title">Curved motion path</title>
+                    <desc id="path-description">A dashed curve that rises, dips, and rises again from left to right.</desc>
+                    <path id="curve" d="M 40 180 C 130 30, 220 30, 300 150 S 470 270, 560 80" fill="none" />
+                </svg>
+                <div class="mover" aria-hidden="true"></div>
+                <div class="straight-mover" aria-hidden="true"></div>
+            </div>
+            <p class="demo-note">The dashed SVG path and the HTML triangle use the same coordinate space. The straight comparison uses the same start and end points but skips the curve.</p>
+        </section>
+        <section class="explanation" aria-labelledby="explanation-title">
+            <h2 id="explanation-title">How the path works</h2>
+            <p>The SVG path has a <code>d</code> attribute. I can copy that path data into CSS with <code>offset-path: path(...)</code>. Then I only need to animate <code>offset-distance</code> from <code>0%</code> to <code>100%</code>.</p>
+            <pre><code>offset-path: path("M 40 180 C ..."); offset-distance: 0% to 100%; offset-rotate: auto;</code></pre>
+        </section>
+    </main>
+</body>
+</html>

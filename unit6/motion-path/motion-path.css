@@ -1,0 +1,203 @@
+/* I use the same dark colors as my other weekly assignment for unit 6 */
+.motion-path-page {
+    min-block-size: 100vh;
+    color: #e7f0f2;
+    background: #0d171b;
+}
+
+.motion-shell {
+    inline-size: min(90%, 900px);
+    margin-inline: auto;
+}
+
+.motion-header {
+    padding-block: var(--spacing-md);
+    border-block-end: 1px solid #2f5963;
+    background: #172b33;
+}
+
+.motion-header .motion-shell {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.motion-header a {
+    color: #75d3d0;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.motion-header p,
+.motion-intro p:last-child,
+.demo-note {
+    color: #a8bec2;
+}
+
+.motion-intro {
+    max-inline-size: 680px;
+    padding-block: clamp(var(--spacing-xl), 8vw, 72px) var(--spacing-lg);
+}
+
+.motion-intro h1 {
+    margin-block: var(--spacing-sm) var(--spacing-md);
+    color: #f4fbfc;
+}
+
+.motion-demo {
+    margin-block-end: var(--spacing-xl);
+    padding: clamp(var(--spacing-lg), 6vw, 48px);
+    border: 1px solid #2f5963;
+    border-radius: var(--radius-md);
+    background: #172b33;
+}
+
+.demo-heading h2,
+.explanation h2 {
+    margin-block: var(--spacing-sm) var(--spacing-md);
+    color: #f4fbfc;
+}
+
+.motion-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm) var(--spacing-md);
+    margin-block: var(--spacing-lg);
+}
+
+.motion-controls select {
+    padding: var(--spacing-sm);
+    border: 1px solid #426a73;
+    border-radius: var(--radius-sm);
+    color: #e7f0f2;
+    background: #0d171b;
+}
+
+.comparison-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 400;
+}
+
+.motion-stage {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 600px;
+    aspect-ratio: 600 / 280;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid #2f5963;
+    border-radius: var(--radius-sm);
+    background: #0d171b;
+}
+
+.path-guide {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.path-guide path {
+    stroke: #426a73;
+    stroke-width: 3;
+    stroke-dasharray: 8 8;
+}
+
+.mover,
+.straight-mover {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 0;
+    block-size: 0;
+    border-block-start: 12px solid transparent;
+    border-block-end: 12px solid transparent;
+    border-inline-start: 22px solid #75d3d0;
+    offset-anchor: center;
+    offset-position: 0 0;
+}
+
+.mover {
+    /* I copied the SVG path's d value here so the HTML triangle follows it reliably. */
+    offset-path: path("M 40 180 C 130 30, 220 30, 300 150 S 470 270, 560 80");
+    offset-distance: 100%;
+    offset-rotate: var(--rotate-mode, auto);
+}
+
+.straight-mover {
+    display: none;
+    offset-path: path("M 40 180 L 560 80");
+    offset-distance: 100%;
+    offset-rotate: 0deg;
+    border-inline-start-color: #b98235;
+}
+
+.show-straight .straight-mover {
+    display: block;
+}
+
+.demo-note {
+    margin-block-start: var(--spacing-md);
+    font-size: var(--font-size-caption);
+}
+
+.explanation {
+    max-inline-size: 680px;
+    padding-block-end: var(--spacing-xl);
+}
+
+.explanation pre {
+    overflow-x: auto;
+    margin-block-start: var(--spacing-lg);
+    padding: var(--spacing-md);
+    border-inline-start: 3px solid #75d3d0;
+    color: #d7e2e4;
+    background: #172b33;
+}
+
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #75d3d0;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mover,
+    .straight-mover {
+        animation-name: follow-path;
+        animation-duration: 3s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
+}
+
+@keyframes follow-path {
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* The triangle sits at the destination instead of moving around the page. */
+    .mover,
+    .straight-mover {
+        animation: none;
+        offset-distance: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .motion-controls {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
