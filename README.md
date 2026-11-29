@@ -25,6 +25,7 @@ This repository is my portfolio for WDD 331R: Advanced CSS. The homepage is the 
 - [Form Controls Demo](unit5/form-controls/index.html)
 - [Resume](unit5/resume.html)
 - [Contact Form](unit5/contact.html)
+- [Motion Dashboard](unit6/motion/index.html)
 
 ## Typography system
 

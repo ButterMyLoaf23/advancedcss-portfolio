@@ -1,0 +1,288 @@
+/* I kept the layout simple so the motion is easy to notice in this demo. */
+body {
+    min-block-size: 100vh;
+    color: #e7f0f2;
+    background: #0d171b;
+}
+
+.site-header, main {
+    inline-size: min(90%, 1100px);
+    margin-inline: auto;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    padding-block: var(--spacing-lg);
+    border-block-end: 1px solid #2f5963;
+}
+
+.site-name {
+    color: #f4fbfc;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-heading-sm);
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+nav a, .card-link {
+    color: #75d3d0;
+    text-decoration: none;
+}
+
+.nav-cta, .btn {
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-cta {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid #75d3d0;
+}
+
+main {
+    padding-block: clamp(var(--spacing-xl), 7vw, 72px);
+}
+
+.dashboard-header, .actions, .card-grid {
+    margin-block-end: var(--spacing-xl);
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.dashboard-header h1 {
+    margin-block-end: var(--spacing-sm);
+    color: #f4fbfc;
+}
+
+.dashboard-header p, .status-label, .card p {
+    color: #a8bec2;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.status-badge, .card-tag {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    color: #092024;
+    background: #75d3d0;
+    font-size: var(--font-size-caption);
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: #092024;
+    background: #75d3d0;
+}
+
+.btn-secondary {
+    color: #e7f0f2;
+    border-color: #75d3d0;
+    background: transparent;
+}
+
+.btn-ghost {
+    color: #75d3d0;
+    background: transparent;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 230px;
+    padding: var(--spacing-lg);
+    border: 1px solid #2f5963;
+    border-radius: var(--radius-md);
+    background: #172b33;
+}
+
+.card-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    margin-block-end: var(--spacing-md);
+}
+
+.card h2 {
+    color: #f4fbfc;
+    font-size: var(--font-size-heading-sm);
+}
+
+.card-link {
+    margin-block-start: auto;
+    padding-block-start: var(--spacing-md);
+    font-weight: 700;
+}
+
+.card-tag--active {
+    color: #fff4d6;
+    background: #b98235;
+}
+
+.card-tag--pending {
+    color: #d7e2e4;
+    background: #426a73;
+}
+
+/* I put motion only in this block so the reduced-motion choice turns it off by default. */
+@media (prefers-reduced-motion: no-preference) {
+    nav a {
+        transition-property: color, transform;
+        transition-duration: 180ms;
+        transition-timing-function: ease-out;
+    }
+
+    nav a:hover, nav a:focus-visible {
+        color: #b7f1ed;
+        transform: translateY(-2px);
+    }
+
+    .nav-cta {
+        transition-property: color, background-color, border-color, transform;
+        transition-duration: 180ms;
+        transition-timing-function: ease-out;
+    }
+
+    .nav-cta:hover, .nav-cta:focus-visible {
+        color: #092024;
+        border-color: #b7f1ed;
+        background-color: #b7f1ed;
+    }
+
+    .btn {
+        transition-property: color, background-color, border-color, transform, box-shadow;
+        transition-duration: 180ms;
+        transition-timing-function: ease-out;
+    }
+
+    .btn:hover, .btn:focus-visible {
+        transform: translateY(-2px);
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+        color: #092024;
+        background-color: #b7f1ed;
+        box-shadow: 0 8px 18px rgb(0 0 0 / 0.2);
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+        color: #092024;
+        background-color: #75d3d0;
+    }
+
+    .btn-ghost:hover, .btn-ghost:focus-visible {
+        color: #b7f1ed;
+        transform: translateY(-1px);
+    }
+
+    .card {
+        transition-property: transform, box-shadow, border-color;
+        transition-duration: 220ms;
+        transition-timing-function: ease-out;
+    }
+
+    .card:hover {
+        transition-duration: 320ms;
+        transform: translateY(-6px);
+        border-color: #75d3d0;
+        box-shadow: 0 14px 28px rgb(0 0 0 / 0.22);
+    }
+
+    .card-link {
+        transition-property: color, padding-inline-start;
+        transition-duration: 180ms;
+        transition-timing-function: ease-out;
+    }
+
+    .card-link:hover, .card-link:focus-visible {
+        color: #b7f1ed;
+        padding-inline-start: var(--spacing-sm);
+    }
+
+    .status-badge {
+        animation-name: status-pulse;
+        animation-duration: 2.4s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
+}
+
+@keyframes status-pulse {
+    from {
+        opacity: 0.7;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* The badge still gets a small one-time change so Live does not look broken. */
+    .status-badge {
+        animation: reduced-status-fade 900ms ease-out 1;
+    }
+}
+
+@keyframes reduced-status-fade {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 650px) {
+    .site-header, .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav {
+        gap: var(--spacing-md);
+    }
+}
