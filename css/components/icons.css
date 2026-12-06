@@ -1,0 +1,64 @@
+
+.icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.motion-dashboard nav a,
+.motion-dashboard .btn,
+.motion-dashboard .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.resume-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.resume-contact p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.resume-contact .icon {
+    color: #75d3d0;
+}
+
+.icon-only-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.icon-only-link:focus-visible,
+.icon-only-link:hover {
+    background: rgb(117 211 208 / 0.15);
+}
+
+.icon-sprite {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    overflow: hidden;
+}

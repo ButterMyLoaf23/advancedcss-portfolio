@@ -7,14 +7,28 @@
     <link rel="stylesheet" href="../../css/main.css">
     <link rel="stylesheet" href="motion.css">
 </head>
-<body>
+<body class="motion-dashboard">
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.018 0L2 7"/></symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+        <symbol id="icon-archive" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    </svg>
     <header class="site-header">
         <span class="site-name">portfolio</span>
+        <a class="icon-only-link" href="../../index.html" aria-label="Return to portfolio homepage">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg>
+        </a>
         <nav>
-            <a href="#">Home</a>
-            <a href="#">Projects</a>
-            <a href="#">About</a>
-            <a href="#" class="nav-cta">Contact</a>
+            <a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-home"></use></svg> Home</a>
+            <a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-folder"></use></svg> Projects</a>
+            <a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg> About</a>
+            <a href="#" class="nav-cta"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg> Contact</a>
         </nav>
     </header>
     <main>
@@ -29,9 +43,9 @@
             </div>
         </section>
         <section class="actions">
-            <button class="btn btn-primary" type="button">New Project</button>
-            <button class="btn btn-secondary" type="button">View Archive</button>
-            <button class="btn btn-ghost" type="button">Export Data</button>
+            <button class="btn btn-primary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg> New Project</button>
+            <button class="btn btn-secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-archive"></use></svg> View Archive</button>
+            <button class="btn btn-ghost" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-download"></use></svg> Export Data</button>
         </section>
         <section class="card-grid">
             <article class="card">
@@ -40,7 +54,7 @@
                     <span class="card-tag">Complete</span>
                 </div>
                 <p>Color, spacing, and type tokens organized into a token-first architecture with dark mode support.</p>
-                <a href="#" class="card-link">View work &rarr;</a>
+                <a href="#" class="card-link">View work <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
             </article>
             <article class="card">
                 <div class="card-header">
@@ -48,7 +62,7 @@
                     <span class="card-tag">Complete</span>
                 </div>
                 <p>Editorial layout with named grid areas and a responsive auto-fit card grid that adapts without breakpoints.</p>
-                <a href="#" class="card-link">View work &rarr;</a>
+                <a href="#" class="card-link">View work <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
             </article>
             <article class="card">
                 <div class="card-header">
@@ -56,7 +70,7 @@
                     <span class="card-tag">Complete</span>
                 </div>
                 <p>Fluid typography using clamp() and a modular scale with web fonts loaded for performance.</p>
-                <a href="#" class="card-link">View work &rarr;</a>
+                <a href="#" class="card-link">View work <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
             </article>
             <article class="card">
                 <div class="card-header">
@@ -64,7 +78,7 @@
                     <span class="card-tag card-tag--active">In Progress</span>
                 </div>
                 <p>Transitions, keyframe animations, and reduced-motion support applied across the portfolio.</p>
-                <a href="#" class="card-link">View work &rarr;</a>
+                <a href="#" class="card-link">View work <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
             </article>
             <article class="card">
                 <div class="card-header">
@@ -72,7 +86,7 @@
                     <span class="card-tag card-tag--pending">Up Next</span>
                 </div>
                 <p>Accessible SVG sprite system using symbol and use with currentColor theming.</p>
-                <a href="#" class="card-link">View work &rarr;</a>
+                <a href="#" class="card-link">View work <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
             </article>
             <article class="card">
                 <div class="card-header">
@@ -80,7 +94,7 @@
                     <span class="card-tag card-tag--pending">Up Next</span>
                 </div>
                 <p>Capstone project showcasing the full toolkit built throughout this course.</p>
-                <a href="#" class="card-link">View work &rarr;</a>
+                <a href="#" class="card-link">View work <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
             </article>
         </section>
     </main>
