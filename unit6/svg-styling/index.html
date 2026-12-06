@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beginner demo showing how CSS styles SVG icons.">
+    <title>Styling SVG with CSS</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="styling-svg.css">
+</head>
+<body class="svg-demo-page">
+    <header class="svg-header">
+        <a href="../../index.html">Back to portfolio</a>
+        <p class="eyebrow">Unit 6</p>
+        <h1>Styling SVG with CSS</h1>
+        <p>I used this page to see how SVG presentation attributes, CSS rules, and inline styles compete with each other.</p>
+    </header>
+
+    <main>
+        <section class="demo-section" aria-labelledby="channels-title">
+            <p class="eyebrow">The three channels</p>
+            <h2 id="channels-title">Which color wins?</h2>
+            <p>These circles use the same basic SVG shape. The styles are different so the priority order is easier to see.</p>
+
+            <div class="channel-grid">
+                <article class="channel-card">
+                    <svg class="sample-icon presentation-icon" viewBox="0 0 100 100" role="img" aria-labelledby="presentation-title">
+                        <title id="presentation-title">A gold circle styled with a presentation attribute</title>
+                        <circle cx="50" cy="50" r="35" fill="gold"></circle>
+                    </svg>
+                    <h3>1. Presentation attribute</h3>
+                    <p>The SVG says <code>fill="gold"</code> directly on the circle.</p>
+                </article>
+
+                <article class="channel-card css-wins">
+                    <svg class="sample-icon" viewBox="0 0 100 100" role="img" aria-labelledby="css-title">
+                        <title id="css-title">A blue circle restyled by a CSS rule</title>
+                        <circle class="css-circle" cx="50" cy="50" r="35" fill="gold"></circle>
+                    </svg>
+                    <h3>2. CSS rule</h3>
+                    <p>The class changes the circle to blue. Authored CSS overrides a presentation attribute.</p>
+                </article>
+
+                <article class="channel-card inline-wins">
+                    <svg class="sample-icon" viewBox="0 0 100 100" role="img" aria-labelledby="inline-title">
+                        <title id="inline-title">A green circle styled with an inline style</title>
+                        <circle class="css-circle" cx="50" cy="50" r="35" fill="gold" style="fill: limegreen;"></circle>
+                    </svg>
+                    <h3>3. Inline style</h3>
+                    <p>The inline style changes the circle to green, so it wins over the class and attribute.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="color-title">
+            <p class="eyebrow">currentColor</p>
+            <h2 id="color-title">The icon follows the link color</h2>
+            <p>The SVG uses <code>stroke: currentColor</code>. Hover over the link and both the words and the icon change together.</p>
+            <a class="color-link" href="#color-title">
+                <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14"></path>
+                    <path d="m13 6 6 6-6 6"></path>
+                </svg>
+                Try hovering over this link
+            </a>
+        </section>
+
+        <section class="notes" aria-labelledby="notes-title">
+            <h2 id="notes-title">What I noticed</h2>
+            <p>A CSS class can override a presentation attribute even when the class is not more specific than the element selector. The important part is that authored CSS is higher in the cascade than presentation attributes. An inline style is higher still.</p>
+        </section>
+    </main>
+</body>
+</html>

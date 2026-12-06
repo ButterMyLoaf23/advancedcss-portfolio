@@ -1,0 +1,119 @@
+/* This page is dark so the color changes are easy to notice. */
+.svg-demo-page {
+    min-block-size: 100vh;
+    padding: var(--spacing-xl) var(--spacing-md);
+    color: #e7f0f2;
+    background: #0d171b;
+}
+
+.svg-header,
+.svg-demo-page main {
+    inline-size: min(100%, 1050px);
+    margin-inline: auto;
+}
+
+.svg-header {
+    margin-block-end: var(--spacing-xl);
+}
+
+.svg-header a {
+    color: #75d3d0;
+}
+
+.eyebrow {
+    margin-block-end: var(--spacing-xs);
+    color: #75d3d0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+    color: #f4fbfc;
+}
+
+.svg-header h1 {
+    margin-block: var(--spacing-sm);
+}
+
+.demo-section,
+.notes {
+    margin-block-end: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    border: 1px solid #2f5963;
+    border-radius: var(--radius-md);
+    background: #14242a;
+}
+
+.channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--spacing-md);
+    margin-block-start: var(--spacing-lg);
+}
+
+.channel-card {
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    background: #0d171b;
+    text-align: center;
+}
+
+.sample-icon {
+    inline-size: 7rem;
+    block-size: 7rem;
+    margin-block-end: var(--spacing-sm);
+}
+
+/* CSS rules beat presentation attributes like fill="gold". */
+.css-wins .css-circle {
+    fill: #62a8ff;
+}
+
+/* Inline style wins over both the class rule and the presentation attribute. */
+.inline-wins .css-circle {
+    fill: #ff6b8a;
+}
+
+.color-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-block-start: var(--spacing-md);
+    color: #75d3d0;
+    font-weight: 700;
+}
+
+.color-link:hover,
+.color-link:focus-visible {
+    color: #ffcf70;
+}
+
+/* currentColor gets the link's color, so the icon changes without another hover rule. */
+.link-icon {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+code {
+    color: #ffcf70;
+}
+
+@media (max-width: 600px) {
+    .svg-demo-page {
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .demo-section,
+    .notes {
+        padding: var(--spacing-md);
+    }
+}

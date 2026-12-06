@@ -27,6 +27,7 @@ This repository is my portfolio for WDD 331R: Advanced CSS. The homepage is the 
 - [Contact Form](unit5/contact.html)
 - [Motion Dashboard](unit6/motion/index.html)
 - [Motion Path Demo](unit6/motion-path/index.html)
+- [SVG Styling Demo](unit6/svg-styling/index.html)
 
 ## Typography system
 
