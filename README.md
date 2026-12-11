@@ -28,6 +28,7 @@ This repository is my portfolio for WDD 331R: Advanced CSS. The homepage is the 
 - [Motion Dashboard](unit6/motion/index.html)
 - [Motion Path Demo](unit6/motion-path/index.html)
 - [SVG Styling Demo](unit6/svg-styling/index.html)
+- [Unit 7 Capstone: BYU-Idaho Reimagined](unit7/unofficial/index.html)
 
 ## Typography system
 
