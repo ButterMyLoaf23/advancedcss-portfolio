@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="An unofficial student project reimagining the public BYU-Idaho homepage.">
+    <meta name="description" content="Unofficial BYU-Idaho homepage.">
     <title>BYU-Idaho Reimagined | Student Project</title>
     <link rel="stylesheet" href="../../css/main.css">
     <link rel="stylesheet" href="homepage.css">
@@ -14,8 +14,8 @@
     <header class="page-header">
         <div class="student-banner">
             <div class="page-width banner-row">
-                <p>Unofficial BYU-Idaho homepage · Student coursework</p>
-                <a href="../../index.html">Portfolio catalog</a>
+                <p>Unofficial BYU-Idaho homepage</p>
+                <a href="../../index.html">Back to my portfolio</a>
             </div>
         </div>
 
@@ -36,37 +36,38 @@
 
     <main id="main-content" tabindex="-1">
         <section class="hero" aria-labelledby="hero-title">
-            <div class="page-width hero-grid">
-                <div class="hero-copy">
-                    <p class="section-label">Brigham Young University–Idaho</p>
-                    <h1 id="hero-title">Learn with purpose.</h1>
-                    <p>Explore a Christ-centered education in Rexburg, Idaho. Find a program that interests you, meet people who share your values, and prepare to serve where you live and work.</p>
-                    <div class="action-row">
-                        <a class="action action-light" href="#admissions">Explore admissions</a>
-                        <a class="hero-link" href="https://www.byui.edu/campus-tours/">Visit campus</a>
-                    </div>
-                </div>
-                <img class="hero-photo" src="spori-building.jpg" alt="The brick Spori Building on the BYU-Idaho campus in Rexburg" width="1280" height="960" fetchpriority="high">
+            <img class="hero-photo" src="spori-building.jpg" alt="The Spori Building on the BYU-Idaho campus" width="1280" height="960" fetchpriority="high">
+            <div class="page-width hero-copy">
+                <h1 id="hero-title">Welcome to BYU‑Idaho</h1>
+                <p>Study in Rexburg, Idaho, where learning and faith go together.</p>
             </div>
         </section>
+
+        <nav class="quick-links" aria-label="Get started">
+            <ul class="page-width quick-list">
+                <li><a href="#admissions">How to apply <span aria-hidden="true">→</span></a></li>
+                <li><a href="https://www.byui.edu/majors/">Find a major <span aria-hidden="true">→</span></a></li>
+                <li><a href="https://www.byui.edu/campus-tours/">Visit campus <span aria-hidden="true">→</span></a></li>
+            </ul>
+        </nav>
 
         <section class="content-band page-width" aria-labelledby="explore-title">
             <h2 id="explore-title">Explore BYU-Idaho</h2>
             <div class="explore-grid">
                 <article class="explore-card" id="academics">
                     <h3>Academics</h3>
-                    <p>Compare majors in fields like engineering, business, education, and the arts. See which programs match what you’d like to study.</p>
+                    <p>Look through the majors and see what you might want to study.</p>
                     <a href="https://www.byui.edu/majors/">Browse majors <span aria-hidden="true">→</span></a>
                 </article>
                 <article class="explore-card" id="campus-life">
                     <h3>Campus life</h3>
-                    <p>Get to know campus through student activities, weekly devotionals, and opportunities to volunteer.</p>
-                    <a href="https://www.byui.edu/student-life">Explore student life <span aria-hidden="true">→</span></a>
+                    <p>See what’s happening on campus, from student activities to weekly devotionals.</p>
+                    <a href="https://www.byui.edu/student-life">See campus life <span aria-hidden="true">→</span></a>
                 </article>
                 <article class="explore-card" id="costs">
                     <h3>Costs &amp; aid</h3>
-                    <p>Look up tuition and living expenses, then see how scholarships and financial aid might fit into your plans.</p>
-                    <a href="https://www.byui.edu/cost-and-aid">Review costs and aid <span aria-hidden="true">→</span></a>
+                    <p>Check what it costs to attend and see what financial aid is available.</p>
+                    <a href="https://www.byui.edu/cost-and-aid">See tuition and aid <span aria-hidden="true">→</span></a>
                 </article>
             </div>
         </section>
@@ -74,12 +75,11 @@
         <section class="admissions-band" id="admissions" aria-labelledby="admissions-title">
             <div class="page-width content-band admissions-grid">
                 <div>
-                    <p class="section-label">Admissions</p>
-                    <h2 id="admissions-title">Plan your next step</h2>
-                    <p>Check the application requirements for your student type, or schedule a tour to see what campus is like in person.</p>
+                    <h2 id="admissions-title">Thinking about applying?</h2>
+                    <p>Check what you’ll need for your application, or come see campus in person.</p>
                 </div>
                 <div class="action-row">
-                    <a class="action action-blue" href="https://www.byui.edu/admissions/apply">How to apply</a>
+                    <a class="action" href="https://www.byui.edu/admissions/apply">Application steps</a>
                     <a href="https://www.byui.edu/campus-tours/">Schedule a tour</a>
                 </div>
             </div>
@@ -88,8 +88,9 @@
 
     <footer class="page-footer">
         <div class="page-width footer-row">
-            <p>Boston Wyatt.</p>
+            <p>Boston Wyatt · Advanced CSS</p>
             <a href="https://www.byui.edu/">Official BYU-Idaho website</a>
+            <p>Photo by <a href="https://commons.wikimedia.org/wiki/File:Spori_Building.jpg">Ken Lund</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
         </div>
     </footer>
 </body>
