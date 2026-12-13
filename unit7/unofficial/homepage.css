@@ -1,8 +1,9 @@
-.capstone {
+/* System uses the device setting. The shared theme styles handle Light and Dark. */
+.byui-page:has(input[name="theme-preference"][value="system"]:checked) {
     color-scheme: light dark;
 }
 
-.capstone body {
+.byui-page body {
     --brand-blue: #006eb6;
     --brand-black: #000;
     --brand-white: #fff;
@@ -22,12 +23,12 @@
     background: var(--page-background);
 }
 
-.capstone a {
+.byui-page a {
     color: var(--link-color);
     text-underline-offset: 0.2em;
 }
 
-.capstone a:focus-visible {
+.byui-page a:focus-visible {
     outline: 3px solid var(--focus-color);
     outline-offset: 4px;
 }
@@ -45,12 +46,12 @@
     clip-path: inset(50%);
 }
 
-.page-width {
+.content-width {
     width: min(100% - 2 * var(--spacing-md), 72rem);
     margin-inline: auto;
 }
 
-.student-banner {
+.top-bar {
     color: var(--brand-white);
     background: var(--brand-black);
     font-size: var(--font-size-sm);
@@ -58,43 +59,79 @@
     --focus-color: var(--brand-white);
 }
 
-.banner-row, .header-row, .nav-list, .action-row, .footer-row {
+.top-row, .top-links, .main-header, .menu-links, .apply-links, .footer-row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--spacing-sm) var(--spacing-lg);
 }
 
-.banner-row, .header-row, .footer-row {
+.top-row, .main-header, .footer-row {
     justify-content: space-between;
 }
 
-.banner-row {
+.top-row {
     padding-block: var(--spacing-sm);
 }
 
-.header-row {
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    margin: 0;
+    padding: var(--spacing-xs);
+    border: 1px solid #949598;
+    border-radius: var(--radius-lg);
+}
+
+.theme-options span {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding-inline: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-options label:hover span {
+    background: #303030;
+}
+
+/* The light blue button shows which theme is picked. */
+.theme-options input:checked + span {
+    color: var(--brand-black);
+    background: var(--brand-light-blue);
+}
+
+.theme-options input:focus-visible + span {
+    outline: 2px solid var(--brand-white);
+    outline-offset: 1px;
+}
+
+.main-header {
     padding-block: var(--spacing-sm);
 }
 
-.brand {
+.school-logo {
     display: inline-flex;
     padding: var(--spacing-md);
     background: var(--brand-white);
     border-radius: var(--radius-sm);
 }
 
-.brand img {
+.school-logo img {
     display: block;
     width: 6rem;
     height: auto;
 }
 
-.nav-list {
+.menu-links {
     column-gap: clamp(var(--spacing-md), 3vw, var(--spacing-xl));
 }
 
-.nav-list a {
+.menu-links a {
     display: block;
     padding-block: var(--spacing-sm);
     color: var(--page-text);
@@ -102,12 +139,12 @@
     text-decoration: none;
 }
 
-.nav-list a:hover {
+.menu-links a:hover {
     color: var(--link-color);
     text-decoration: underline;
 }
 
-.hero {
+.welcome {
     position: relative;
     display: grid;
     align-items: end;
@@ -117,14 +154,15 @@
     --color-text: var(--brand-white);
 }
 
-.hero::after {
+/* This fade makes the welcome text easier to read over the photo. */
+.welcome::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(0deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.66) 55%, rgb(0 0 0 / 0.08));
 }
 
-.hero-photo {
+.campus-photo {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -133,18 +171,18 @@
     object-position: center 42%;
 }
 
-.hero-copy {
+.welcome-text {
     position: relative;
     z-index: 1;
     padding-block: clamp(var(--spacing-xl), 6vw, 5rem);
 }
 
-.hero h1 {
+.welcome h1 {
     font-size: clamp(var(--font-size-display), 5.5vw, 4.75rem);
     line-height: 1.04;
 }
 
-.hero-copy p {
+.welcome-text p {
     max-width: 42ch;
     margin-block-start: var(--spacing-sm);
     font-size: var(--font-size-heading-sm);
@@ -156,15 +194,15 @@
     --focus-color: var(--brand-white);
 }
 
-.quick-list {
+.quick-link-list {
     display: grid;
 }
 
-.quick-list li + li {
+.quick-link-list li + li {
     border-block-start: 1px solid rgb(255 255 255 / 0.45);
 }
 
-.quick-list a {
+.quick-link-list a {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -174,27 +212,27 @@
     text-decoration: none;
 }
 
-.quick-list a:hover {
+.quick-link-list a:hover {
     background: rgb(0 0 0 / 0.15);
     text-decoration: underline;
 }
 
-.quick-list a:focus-visible {
+.quick-link-list a:focus-visible {
     outline-offset: -4px;
 }
 
-.admissions-grid {
+.apply-layout {
     display: grid;
     align-items: center;
     gap: var(--spacing-lg);
 }
 
-.admissions-grid h2 + p {
+.apply-layout h2 + p {
     max-width: 46ch;
     margin-block-start: var(--spacing-md);
 }
 
-.capstone .action {
+.byui-page .apply-button {
     display: inline-block;
     padding: var(--spacing-sm) var(--spacing-md);
     color: var(--brand-white);
@@ -204,22 +242,22 @@
     text-decoration: none;
 }
 
-.capstone .action:hover {
+.byui-page .apply-button:hover {
     text-decoration: underline;
 }
 
-.content-band {
+.page-section {
     padding-block: clamp(var(--spacing-xl), 5vw, 4.5rem);
 }
 
-.explore-grid {
+.school-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: var(--spacing-lg);
     margin-block-start: var(--spacing-lg);
 }
 
-.explore-card {
+.school-card {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
@@ -228,18 +266,18 @@
     border-block-start: 3px solid var(--brand-blue);
 }
 
-.explore-card h3 {
+.school-card h3 {
     margin: 0;
 }
 
-.explore-card a {
+.school-card a {
     align-self: start;
     margin-block-start: auto;
     padding-block-start: var(--spacing-sm);
     font-weight: 700;
 }
 
-.admissions-band {
+.apply-section {
     background: var(--panel-background);
     border-block: 1px solid var(--line-color);
 }
@@ -257,41 +295,41 @@
 }
 
 @media (max-width: 35rem) {
-    .header-row nav {
+    .main-header nav {
         width: 100%;
     }
 
-    .nav-list {
+    .menu-links {
         display: grid;
         grid-template-columns: 1fr 1fr;
     }
 }
 
 @media (min-width: 35rem) {
-    .quick-list {
+    .quick-link-list {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .quick-list li + li {
+    .quick-link-list li + li {
         border-block-start: 0;
         border-inline-start: 1px solid rgb(255 255 255 / 0.45);
     }
 
-    .quick-list a {
+    .quick-link-list a {
         padding: var(--spacing-md) var(--spacing-lg);
     }
 }
 
 @media (min-width: 48rem) {
-    .page-width {
+    .content-width {
         width: min(100% - 2 * var(--spacing-xl), 72rem);
     }
 
-    .admissions-grid {
+    .apply-layout {
         grid-template-columns: 1.5fr 1fr;
     }
 
-    .admissions-grid .action-row {
+    .apply-layout .apply-links {
         justify-content: end;
     }
 }

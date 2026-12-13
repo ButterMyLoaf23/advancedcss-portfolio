@@ -1,33 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" class="capstone">
+<html lang="en" class="byui-page">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Unofficial BYU-Idaho homepage.">
-    <title>BYU-Idaho Reimagined | Student Project</title>
+    <title>BYU-Idaho Unofficial Site</title>
     <link rel="stylesheet" href="../../css/main.css">
     <link rel="stylesheet" href="homepage.css">
+    <script src="../../js/theme-preference.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="page-header">
-        <div class="student-banner">
-            <div class="page-width banner-row">
+    <header>
+        <div class="top-bar">
+            <div class="content-width top-row">
                 <p>Unofficial BYU-Idaho homepage</p>
-                <a href="../../index.html">Back to my portfolio</a>
+                <div class="top-links">
+                    <a href="../../index.html">Back to my portfolio</a>
+                    <fieldset class="theme-options" id="theme-preference-sync">
+                        <legend class="visually-hidden">Page theme</legend>
+                        <label>
+                            <input class="visually-hidden" type="radio" name="theme-preference" value="system" checked>
+                            <span>System</span>
+                        </label>
+                        <label>
+                            <input class="visually-hidden" type="radio" name="theme-preference" value="light">
+                            <span>Light</span>
+                        </label>
+                        <label>
+                            <input class="visually-hidden" type="radio" name="theme-preference" value="dark">
+                            <span>Dark</span>
+                        </label>
+                    </fieldset>
+                </div>
             </div>
         </div>
 
-        <div class="page-width header-row">
-            <a class="brand" href="https://www.byui.edu/">
+        <div class="content-width main-header">
+            <a class="school-logo" href="https://www.byui.edu/">
                 <img src="byui-logo-blue.png" alt="BYU-Idaho official homepage" width="256" height="148">
             </a>
             <nav aria-label="Primary">
-                <ul class="nav-list">
+                <ul class="menu-links">
                     <li><a href="#academics">Academics</a></li>
                     <li><a href="#campus-life">Campus Life</a></li>
-                    <li><a href="#costs">Costs &amp; Aid</a></li>
+                    <li><a href="#costs">Costs & Aid</a></li>
                     <li><a href="#admissions">Admissions</a></li>
                 </ul>
             </nav>
@@ -35,51 +53,51 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-        <section class="hero" aria-labelledby="hero-title">
-            <img class="hero-photo" src="spori-building.jpg" alt="The Spori Building on the BYU-Idaho campus" width="1280" height="960" fetchpriority="high">
-            <div class="page-width hero-copy">
-                <h1 id="hero-title">Welcome to BYU‑Idaho</h1>
+        <section class="welcome" aria-labelledby="welcome-title">
+            <img class="campus-photo" src="spori-building.jpg" alt="The Spori Building on the BYU-Idaho campus" width="1280" height="960" fetchpriority="high">
+            <div class="content-width welcome-text">
+                <h1 id="welcome-title">Welcome to BYU‑Idaho</h1>
                 <p>Study in Rexburg, Idaho, where learning and faith go together.</p>
             </div>
         </section>
 
         <nav class="quick-links" aria-label="Get started">
-            <ul class="page-width quick-list">
+            <ul class="content-width quick-link-list">
                 <li><a href="#admissions">How to apply <span aria-hidden="true">→</span></a></li>
                 <li><a href="https://www.byui.edu/majors/">Find a major <span aria-hidden="true">→</span></a></li>
                 <li><a href="https://www.byui.edu/campus-tours/">Visit campus <span aria-hidden="true">→</span></a></li>
             </ul>
         </nav>
 
-        <section class="content-band page-width" aria-labelledby="explore-title">
+        <section class="page-section content-width" aria-labelledby="explore-title">
             <h2 id="explore-title">Explore BYU-Idaho</h2>
-            <div class="explore-grid">
-                <article class="explore-card" id="academics">
+            <div class="school-cards">
+                <article class="school-card" id="academics">
                     <h3>Academics</h3>
                     <p>Look through the majors and see what you might want to study.</p>
                     <a href="https://www.byui.edu/majors/">Browse majors <span aria-hidden="true">→</span></a>
                 </article>
-                <article class="explore-card" id="campus-life">
+                <article class="school-card" id="campus-life">
                     <h3>Campus life</h3>
                     <p>See what’s happening on campus, from student activities to weekly devotionals.</p>
                     <a href="https://www.byui.edu/student-life">See campus life <span aria-hidden="true">→</span></a>
                 </article>
-                <article class="explore-card" id="costs">
-                    <h3>Costs &amp; aid</h3>
+                <article class="school-card" id="costs">
+                    <h3>Costs & aid</h3>
                     <p>Check what it costs to attend and see what financial aid is available.</p>
                     <a href="https://www.byui.edu/cost-and-aid">See tuition and aid <span aria-hidden="true">→</span></a>
                 </article>
             </div>
         </section>
 
-        <section class="admissions-band" id="admissions" aria-labelledby="admissions-title">
-            <div class="page-width content-band admissions-grid">
+        <section class="apply-section" id="admissions" aria-labelledby="admissions-title">
+            <div class="content-width page-section apply-layout">
                 <div>
                     <h2 id="admissions-title">Thinking about applying?</h2>
                     <p>Check what you’ll need for your application, or come see campus in person.</p>
                 </div>
-                <div class="action-row">
-                    <a class="action" href="https://www.byui.edu/admissions/apply">Application steps</a>
+                <div class="apply-links">
+                    <a class="apply-button" href="https://www.byui.edu/admissions/apply">Application steps</a>
                     <a href="https://www.byui.edu/campus-tours/">Schedule a tour</a>
                 </div>
             </div>
@@ -87,10 +105,9 @@
     </main>
 
     <footer class="page-footer">
-        <div class="page-width footer-row">
-            <p>Boston Wyatt · Advanced CSS</p>
+        <div class="content-width footer-row">
+            <p>Boston Wyatt</p>
             <a href="https://www.byui.edu/">Official BYU-Idaho website</a>
-            <p>Photo by <a href="https://commons.wikimedia.org/wiki/File:Spori_Building.jpg">Ken Lund</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
         </div>
     </footer>
 </body>
