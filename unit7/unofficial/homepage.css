@@ -1,4 +1,4 @@
-/* System uses the device setting. The shared theme styles handle Light and Dark. */
+/* System follows the device setting until you pick Light or Dark. */
 .byui-page:has(input[name="theme-preference"][value="system"]:checked) {
     color-scheme: light dark;
 }
@@ -10,7 +10,7 @@
     --brand-light-blue: #a0d4ed;
     --page-background: light-dark(var(--brand-white), var(--brand-black));
     --page-text: light-dark(var(--brand-black), var(--brand-white));
-    --panel-background: light-dark(#f1f7fb, #141c24);
+    --panel-background: light-dark(#f2f2f2, #141c24);
     --line-color: light-dark(#cbdbe5, #465563);
     --link-color: light-dark(var(--brand-blue), var(--brand-light-blue));
     --focus-color: var(--link-color);
@@ -53,13 +53,13 @@
 
 .top-bar {
     color: var(--brand-white);
-    background: var(--brand-black);
+    background: var(--brand-blue);
     font-size: var(--font-size-sm);
     --link-color: var(--brand-white);
     --focus-color: var(--brand-white);
 }
 
-.top-row, .top-links, .main-header, .menu-links, .apply-links, .footer-row {
+.top-row, .top-links, .main-header, .menu-links, .header-buttons, .apply-links, .footer-row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -81,14 +81,14 @@
     min-width: 0;
     margin: 0;
     padding: var(--spacing-xs);
-    border: 1px solid #949598;
+    border: 1px solid rgb(255 255 255 / 0.75);
     border-radius: var(--radius-lg);
 }
 
 .theme-options span {
     display: flex;
     align-items: center;
-    min-height: 32px;
+    min-height: 28px;
     padding-inline: var(--spacing-sm);
     border-radius: var(--radius-sm);
     font-weight: 600;
@@ -96,7 +96,7 @@
 }
 
 .theme-options label:hover span {
-    background: #303030;
+    background: rgb(0 0 0 / 0.25);
 }
 
 /* The light blue button shows which theme is picked. */
@@ -114,21 +114,30 @@
     padding-block: var(--spacing-sm);
 }
 
+.main-header nav {
+    margin-inline-end: auto;
+}
+
+.header-buttons {
+    gap: var(--spacing-sm);
+    padding-block: var(--spacing-sm);
+}
+
 .school-logo {
     display: inline-flex;
-    padding: var(--spacing-md);
+    padding: var(--spacing-lg);
     background: var(--brand-white);
     border-radius: var(--radius-sm);
 }
 
 .school-logo img {
     display: block;
-    width: 6rem;
+    width: 5rem;
     height: auto;
 }
 
 .menu-links {
-    column-gap: clamp(var(--spacing-md), 3vw, var(--spacing-xl));
+    column-gap: clamp(var(--spacing-md), 2vw, var(--spacing-xl));
 }
 
 .menu-links a {
@@ -147,19 +156,19 @@
 .welcome {
     position: relative;
     display: grid;
-    align-items: end;
-    min-height: clamp(20rem, 43vw, 36rem);
+    align-items: center;
+    min-height: clamp(22rem, 43vw, 38rem);
     color: var(--brand-white);
     background: var(--brand-black);
     --color-text: var(--brand-white);
 }
 
-/* This fade makes the welcome text easier to read over the photo. */
+/* I made the middle darker so the white text is easier to read. */
 .welcome::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.66) 55%, rgb(0 0 0 / 0.08));
+    background: linear-gradient(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.68) 38% 65%, rgb(0 0 0 / 0.3));
 }
 
 .campus-photo {
@@ -175,9 +184,11 @@
     position: relative;
     z-index: 1;
     padding-block: clamp(var(--spacing-xl), 6vw, 5rem);
+    text-align: center;
 }
 
 .welcome h1 {
+    font-family: var(--font-family-body);
     font-size: clamp(var(--font-size-display), 5.5vw, 4.75rem);
     line-height: 1.04;
 }
@@ -185,40 +196,66 @@
 .welcome-text p {
     max-width: 42ch;
     margin-block-start: var(--spacing-sm);
+    margin-inline: auto;
     font-size: var(--font-size-heading-sm);
 }
 
 .quick-links {
-    background: var(--brand-blue);
-    --link-color: var(--brand-white);
-    --focus-color: var(--brand-white);
+    background: var(--panel-background);
 }
 
 .quick-link-list {
     display: grid;
-}
-
-.quick-link-list li + li {
-    border-block-start: 1px solid rgb(255 255 255 / 0.45);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+    padding-block: var(--spacing-lg);
 }
 
 .quick-link-list a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-sm) var(--spacing-md);
+    display: block;
+    height: 100%;
+    padding: var(--spacing-sm);
+    color: var(--page-text);
     font-weight: 700;
+    text-align: center;
     text-decoration: none;
 }
 
 .quick-link-list a:hover {
-    background: rgb(0 0 0 / 0.15);
+    color: var(--link-color);
     text-decoration: underline;
 }
 
 .quick-link-list a:focus-visible {
     outline-offset: -4px;
+}
+
+.about-section {
+    display: grid;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.about-text p {
+    max-width: 42ch;
+    margin-block: var(--spacing-md);
+}
+
+.campus-picture {
+    margin: 0;
+}
+
+.campus-picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.campus-picture figcaption {
+    margin-block-start: var(--spacing-sm);
+    font-size: var(--font-size-caption);
 }
 
 .apply-layout {
@@ -232,22 +269,34 @@
     margin-block-start: var(--spacing-md);
 }
 
-.byui-page .apply-button {
+.byui-page .apply-button, .byui-page .info-button {
     display: inline-block;
     padding: var(--spacing-sm) var(--spacing-md);
-    color: var(--brand-white);
-    background: var(--brand-blue);
-    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    border-radius: 2rem;
     font-weight: 700;
     text-decoration: none;
 }
 
-.byui-page .apply-button:hover {
+.byui-page .apply-button {
+    color: var(--brand-white);
+    background: var(--brand-blue);
+}
+
+.byui-page .info-button {
+    border-color: var(--link-color);
+}
+
+.byui-page .apply-button:hover, .byui-page .info-button:hover {
     text-decoration: underline;
 }
 
 .page-section {
     padding-block: clamp(var(--spacing-xl), 5vw, 4.5rem);
+}
+
+.explore-section {
+    background: var(--panel-background);
 }
 
 .school-cards {
@@ -264,6 +313,7 @@
     padding: var(--spacing-lg);
     border: 1px solid var(--line-color);
     border-block-start: 3px solid var(--brand-blue);
+    background: var(--page-background);
 }
 
 .school-card h3 {
@@ -278,8 +328,16 @@
 }
 
 .apply-section {
-    background: var(--panel-background);
-    border-block: 1px solid var(--line-color);
+    color: var(--brand-white);
+    background: var(--brand-blue);
+    --color-text: var(--brand-white);
+    --link-color: var(--brand-white);
+    --focus-color: var(--brand-white);
+}
+
+.apply-section .apply-button {
+    color: var(--brand-blue);
+    background: var(--brand-white);
 }
 
 .page-footer {
@@ -301,22 +359,14 @@
 
     .menu-links {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.25rem), 1fr));
+        gap: 0 var(--spacing-sm);
     }
 }
 
 @media (min-width: 35rem) {
     .quick-link-list {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .quick-link-list li + li {
-        border-block-start: 0;
-        border-inline-start: 1px solid rgb(255 255 255 / 0.45);
-    }
-
-    .quick-link-list a {
-        padding: var(--spacing-md) var(--spacing-lg);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -325,11 +375,27 @@
         width: min(100% - 2 * var(--spacing-xl), 72rem);
     }
 
+    .about-section {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .about-text h2 {
+        font-size: clamp(var(--font-size-heading-lg), 3.4vw, 3rem);
+    }
+
     .apply-layout {
         grid-template-columns: 1.5fr 1fr;
     }
 
     .apply-layout .apply-links {
         justify-content: end;
+    }
+}
+
+/* On a wide screen, all six shortcuts fit in one row. */
+@media (min-width: 64rem) {
+    .quick-link-list {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        padding-block: var(--spacing-xl);
     }
 }
