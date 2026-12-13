@@ -104,15 +104,35 @@
 
 .school-logo {
     display: inline-flex;
+}
+
+.school-logo img {
+    width: calc(5rem + 2 * var(--spacing-lg));
+    height: auto;
+}
+
+.light-logo {
+    display: var(--show-light-logo, block);
     padding: var(--spacing-lg);
     background: var(--white);
     border-radius: var(--radius-sm);
 }
 
-.school-logo img {
-    display: block;
-    width: 5rem;
-    height: auto;
+.dark-logo {
+    display: var(--show-dark-logo, none);
+}
+
+/* Use the blue square when Dark is picked or the device is in dark mode. */
+.byui-page:has(input[name="theme-preference"][value="dark"]:checked) {
+    --show-light-logo: none;
+    --show-dark-logo: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    .byui-page:has(input[name="theme-preference"][value="system"]:checked) {
+        --show-light-logo: none;
+        --show-dark-logo: block;
+    }
 }
 
 .menu-links {
