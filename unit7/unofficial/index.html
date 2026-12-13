@@ -18,21 +18,30 @@
                 <p>Unofficial BYU-Idaho Website</p>
                 <div class="top-links">
                     <a href="../../index.html">Back to my portfolio</a>
-                    <fieldset class="theme-options" id="theme-preference-sync">
-                        <legend class="visually-hidden">Page theme</legend>
-                        <label>
-                            <input class="visually-hidden" type="radio" name="theme-preference" value="system" checked>
-                            <span>System</span>
-                        </label>
-                        <label>
-                            <input class="visually-hidden" type="radio" name="theme-preference" value="light">
-                            <span>Light</span>
-                        </label>
-                        <label>
-                            <input class="visually-hidden" type="radio" name="theme-preference" value="dark">
-                            <span>Dark</span>
-                        </label>
-                    </fieldset>
+                    <details class="theme-menu" id="theme-preference-sync">
+                        <summary class="theme-control"><span class="visually-hidden">Color scheme</span></summary>
+                        <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                            
+                            <label class="theme-control theme-pick" title="System default">
+                                <input type="radio" name="theme-preference" value="system" checked>
+                                <span aria-hidden="true">⚙</span>
+                                <span class="visually-hidden">System default</span>
+                            </label>
+                            
+                            <label class="theme-control theme-pick" title="Light">
+                                <input type="radio" name="theme-preference" value="light">
+                                <span aria-hidden="true">☀</span>
+                                <span class="visually-hidden">Light</span>
+                            </label>
+
+                            <label class="theme-control theme-pick" title="Dark">
+                                <input type="radio" name="theme-preference" value="dark">
+                                <span aria-hidden="true">☾</span>
+                                <span class="visually-hidden">Dark</span>
+                            </label>
+
+                        </div>
+                    </details>
                 </div>
             </div>
         </div>
